@@ -1,0 +1,15 @@
+# Config for the synthetic test dataset (CI)
+data_dir: .test/data
+urls: ""
+sample_sep: "-"
+contaminants: .test/contaminants.fasta.gz
+exclude_from_contaminants: "small nuclear"
+cutadapt:
+  adapter: TGGAATTCTCGGGTGCCAAGG
+  min_length: 18
+  extra: "--discard-untrimmed"
+star:
+  sa_index_nbases: 4
+  extra: ""
+fastqc: true
+threads: 2

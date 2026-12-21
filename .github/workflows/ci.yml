@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck -S warning scripts/*.sh
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: lint
+          create-args: snakemake-minimal>=8 snakefmt
+          condarc: |
+            channels: [conda-forge, bioconda]
+            channel_priority: strict
+      - name: Snakemake lint
+        shell: bash -el {0}
+        run: snakemake --lint -s workflow/Snakefile --configfile .test/config.yaml
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: envs/decont.yaml
+          cache-environment: true
+      - name: Snakemake (synthetic data)
+        shell: bash -el {0}
+        run: |
+          snakemake -s workflow/Snakefile --configfile .test/config.yaml -c2
+          cat results/summary.tsv
+      - name: Check expected results
+        shell: bash -el {0}
+        run: |
+          # ~40% contaminants removed, snRNA reads kept
+          awk -F'\t' 'NR>1 && ($8 < 35 || $8 > 55) {print "unexpected %contaminant: " $0; bad=1} END {exit bad}' results/summary.tsv
+          grep -q "small nuclear" res/contaminants.removed.txt
+          ! grep -q "small nucleolar" res/contaminants.removed.txt
+      - name: Bash pipeline (synthetic data)
+        shell: bash -el {0}
+        run: |
+          mkdir -p /tmp/run/data && cp -r scripts /tmp/run/ && cp .test/data/*.fastq.gz /tmp/run/data/
+          cd /tmp/run && CONTAMINANTS_URL=$GITHUB_WORKSPACE/.test/contaminants.fasta.gz THREADS=2 bash scripts/pipeline.sh
+          cat log/pipeline.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: results/

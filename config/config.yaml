@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────
+#  decont-srna-pipeline · configuration
+# ─────────────────────────────────────────────────────────────
+
+# Where the raw FASTQ files live (or will be downloaded to).
+data_dir: data
+
+# File with one URL per line. Set to "" to skip downloading and
+# use whatever *.fastq.gz is already in data_dir.
+urls: data/urls
+
+# Sample ID = everything before this separator in the file name
+#   C57BL_6NJ-12.5dpp.1.1s_sRNA.fastq.gz  ->  C57BL_6NJ
+sample_sep: "-"
+
+# Contaminants database (URL or local path)
+contaminants: https://bioinformatics.cnio.es/data/courses/decont/contaminants.fasta.gz
+
+# Sequences whose header matches this regex are REMOVED from the
+# contaminants list (we want to KEEP snRNA reads in the samples).
+# Careful: "small nuclear" must not match "small nucleolar".
+exclude_from_contaminants: "small nuclear"
+
+# Adapter trimming (Illumina small-RNA 3' adapter)
+cutadapt:
+  adapter: TGGAATTCTCGGGTGCCAAGG
+  min_length: 18
+  extra: "--discard-untrimmed"
+
+# STAR
+star:
+  sa_index_nbases: 9        # ~ min(14, log2(genome_length)/2 - 1)
+  extra: ""
+
+# Optional FastQC on merged and clean reads
+fastqc: true
+
+threads: 4
