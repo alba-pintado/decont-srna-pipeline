@@ -17,9 +17,15 @@ The pipeline comes in two flavours:
 
 > 🇪🇸 *Pipeline de descontaminación de datos de small-RNA-seq desarrollado en la asignatura **Linux avanzado** del Máster en Bioinformática Aplicada a Medicina Personalizada y Salud (ISCIII). La versión original en bash se ha corregido y ampliado con una implementación en Snakemake, tests y CI.*
 
+<p align="center">
+  <img src="docs/workflow.svg" alt="decont-srna-pipeline workflow" width="100%">
+</p>
+
 ---
 
 ## How it works
+
+<details><summary>Text version (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -33,6 +39,7 @@ flowchart LR
     G -->|no| I[✅ Clean reads]
     C & G & I --> J[📊 summary.tsv · summary.png · MultiQC]
 ```
+</details>
 
 1. **Download** the samples (with an MD5 check streamed from the server, without saving `.md5` files) and the contaminants database.
 2. **Filter the contaminants DB**: snRNAs (*small nuclear* RNAs) are removed from it so their reads are **kept** in the samples. The regex is chosen so that **snoRNAs (*small nucleolar*) are not matched**: they stay in the DB and are removed from the reads.
