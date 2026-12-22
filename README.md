@@ -1,5 +1,7 @@
 # 🧬 decont-srna-pipeline
 
+<p align="center"><img src="docs/banner.png" alt="Project banner" width="100%"></p>
+
 [![CI](https://github.com/alba-pintado/decont-srna-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/alba-pintado/decont-srna-pipeline/actions/workflows/ci.yml)
 [![Snakemake](https://img.shields.io/badge/snakemake-≥8-039475.svg)](https://snakemake.github.io)
 [![Bash](https://img.shields.io/badge/bash-pipeline-4EAA25.svg?logo=gnubash&logoColor=white)](scripts/pipeline.sh)
