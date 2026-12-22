@@ -1,4 +1,4 @@
-# 🧬 decont-srna-pipeline
+# decont-srna-pipeline
 
 <p align="center"><img src="docs/banner.png" alt="Project banner" width="100%"></p>
 
@@ -14,10 +14,10 @@ The pipeline comes in two flavours:
 
 | | Version | Best for |
 |---|---|---|
-| 🐍 | **Snakemake** (`workflow/`) | Reproducible runs, parallelism, HPC/cluster, per-rule conda envs |
-| 🐚 | **Bash** (`scripts/`) | Simple, dependency-light runs; easy to read step by step |
+| | **Snakemake** (`workflow/`) | Reproducible runs, parallelism, HPC/cluster, per-rule conda envs |
+| | **Bash** (`scripts/`) | Simple, dependency-light runs; easy to read step by step |
 
-> 🇪🇸 *Pipeline de descontaminación de datos de small-RNA-seq desarrollado en la asignatura **Linux avanzado** del Máster en Bioinformática Aplicada a Medicina Personalizada y Salud (ISCIII). La versión original en bash se ha corregido y ampliado con una implementación en Snakemake, tests y CI.*
+> *Pipeline de descontaminación de datos de small-RNA-seq desarrollado en la asignatura **Linux avanzado** del Máster en Bioinformática Aplicada a Medicina Personalizada y Salud (ISCIII). La versión original en bash se ha corregido y ampliado con una implementación en Snakemake, tests y CI.*
 
 <p align="center">
   <img src="docs/workflow.svg" alt="decont-srna-pipeline workflow" width="100%">
@@ -37,9 +37,9 @@ flowchart LR
     E -->|STAR genomeGenerate| F[(STAR index)]
     C -->|STAR align| G{Aligns to<br/>contaminants?}
     F --> G
-    G -->|yes| H[🗑️ discarded]
-    G -->|no| I[✅ Clean reads]
-    C & G & I --> J[📊 summary.tsv · summary.png · MultiQC]
+    G -->|yes| H[discarded]
+    G -->|no| I[Clean reads]
+    C & G & I --> J[summary.tsv · summary.png · MultiQC]
 ```
 </details>
 
